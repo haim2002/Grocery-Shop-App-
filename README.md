@@ -55,7 +55,6 @@ Keep all your favorite dishes right alongside your shopping lists and turn them 
 - **Localized Fuzzy Autocomplete:** Fast Hebrew product suggestions with automatic trailing-space cursor placement.
 - **120Hz Jetpack Compose UI:** Modern Material 3 design with edge-to-edge system bars, isolated per-row state for zero-jank scrolling and typing, and smooth draw-phase check animations.
 - **Multi-Language Support:** Switch seamlessly between English, Hebrew, and Russian in Settings.
-- **R8-Optimized `profile` Build Variant:** Debug-signed `profile` build type (R8 minification + ART AOT compilation) for testing true production 120fps performance directly from Android Studio.
 
 ---
 
@@ -66,16 +65,3 @@ Keep all your favorite dishes right alongside your shopping lists and turn them 
 - **Backend & AI:** Firebase Realtime Database, Firebase Auth, Firebase App Check, Firebase AI Logic (Gemini)
 - **Authentication:** Android Credential Manager & Google Identity (`googleid`)
 - **Build:** Gradle (Kotlin DSL), Version Catalog (`libs.versions.toml`), R8 Minification
-
----
-
-## Getting Started
-
-1. Clone the repository and open it in **Android Studio**.
-2. Add your own Firebase config file at `app/google-services.json` (excluded via `.gitignore`).
-3. Enable **Authentication (Google)**, **Realtime Database**, **App Check**, and **Firebase AI Logic** in your Firebase console.
-4. Select a build variant in **View -> Tool Windows -> Build Variants**:
-   - `debug` — fast builds, breakpoints, and Live Edit.
-   - `profile` — R8-optimized 120fps builds with debug signing and Debug App Check.
-   - `release` — production build for signing and publishing.
-5. Run the app on your device or emulator.
