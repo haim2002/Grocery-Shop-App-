@@ -104,3 +104,16 @@ Keep all your favorite dishes right alongside your shopping lists and turn them 
 - **Backend & AI:** Firebase Realtime Database, Firebase Auth, Firebase App Check, Firebase AI Logic (Gemini)
 - **Authentication:** Android Credential Manager & Google Identity (`googleid`)
 - **Build:** Gradle (Kotlin DSL), Version Catalog (`libs.versions.toml`), R8 Minification
+
+---
+
+## Getting Started
+
+1. **Clone the repository** and open it in **Android Studio**. Gradle will download all dependencies (including Firebase SDKs) automatically.
+2. **Connect your Firebase project:**
+   - Create a project in the [Firebase Console](https://console.firebase.google.com/) and register your Android app (`grocery.shopping`).
+   - Download `google-services.json` and place it in `app/google-services.json` (excluded from Git via `.gitignore`). The database URL and web client ID are read automatically from this file.
+   - Enable **Authentication (Google Sign-In)**, **Realtime Database**, **App Check**, and **Firebase AI Logic (Gemini)**.
+3. **Build, run, and enjoy!**
+
+> **Note:** Out of the box, this project is built to work with **Firebase** (Realtime Database, Auth, App Check, and Firebase AI Logic). Using a different backend is technically possible, though it would require modifying the repository and authentication layers in code.
