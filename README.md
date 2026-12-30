@@ -4,7 +4,7 @@
   <h1>Grocery Shopping</h1>
   <p><b>Real-Time Mobile Grocery &amp; Recipe Assistant</b></p>
 
-  [![Version](https://img.shields.io/badge/version-2.0-blue.svg?style=for-the-badge&logo=github)](https://github.com/haim2002/Grocery-Shop-App-)
+  [![Version](https://img.shields.io/badge/version-2.1-blue.svg?style=for-the-badge&logo=github)](https://github.com/haim2002/Grocery-Shop-App-)
   [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
   [![Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-4285F4.svg?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
   [![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
@@ -24,6 +24,45 @@
 > 1. **Zero Backtracking:** Automatically map and sort item entries into physical supermarket departments (`Vegetables`, `Fruit`, `Drinks`, `Dairy`, `Bakery`, `Meat`, `Pantry`, `Cleaning`) to guide users seamlessly from store entrance to checkout.
 > 2. **Instant Household Convergence:** Real-time multi-device database mirroring so updates made by one family member at home reflect instantly on the shopper's phone in the store.
 > 3. **Single-Handed In-Store UX:** Smooth 120Hz Jetpack Compose UI designed for fast, effortless interaction with clear visual confirmation during busy trips.
+
+---
+
+## App Walkthrough
+
+### 1. Creating a Grocery List
+Add items quickly with Hebrew autocomplete and quantity selectors, then name and save your list.
+
+<p align="center">
+  <img src="docs/videos/01_create_grocery_list.webp" width="260" alt="Creating a grocery list" />
+</p>
+
+### 2. Automatic Supermarket Department Sorting
+Items entered in any order are automatically sorted by store department (Vegetables, Fruit, Dairy, Bakery, Meat, Cleaning) with smooth check-off feedback.
+
+<p align="center">
+  <img src="docs/videos/02_sorted_grocery_list.webp" width="260" alt="Sorted grocery list view" />
+</p>
+
+### 3. Multiple Lists Stacked on the Main Screen
+Manage multiple household shopping lists at once, each showing creator, last editor, and timestamp.
+
+<p align="center">
+  <img src="docs/videos/03_multiple_lists_stacked.webp" width="260" alt="Multiple stacked shopping lists" />
+</p>
+
+### 4. Creating a New Recipe
+Add ingredients, write RTL cooking instructions, and save your favorite recipes directly in the app.
+
+<p align="center">
+  <img src="docs/videos/04_create_new_recipe.webp" width="260" alt="Creating a new recipe" />
+</p>
+
+### 5. Recipes Main Screen
+Switch smoothly between **Shopping Lists** and **Recipes** from the unified home screen.
+
+<p align="center">
+  <img src="docs/videos/05_recipes_main_screen.webp" width="260" alt="Recipes main screen" />
+</p>
 
 ---
 
