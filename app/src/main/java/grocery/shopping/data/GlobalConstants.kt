@@ -19,7 +19,11 @@ const val DATABASE_URL =
     "https://grocery-shopping-80ca3-default-rtdb.europe-west1.firebasedatabase.app/"
 const val METADATA_PATH = "lists_metadata"
 const val LISTS_PATH = "grocery_lists"
+const val RECIPES_METADATA_PATH = "recipes_metadata"
+const val RECIPES_PATH = "recipes"
+const val CUSTOM_CATEGORIES_PATH = "custom_categories"
 const val DEFAULT_USER_NAME = "Unknown"
+const val DEFAULT_RECIPE_NAME = "מתכון חדש"
 
 
 

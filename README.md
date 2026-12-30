@@ -1,46 +1,81 @@
 <div align="center">
 
-  <div align="center">
-
- <img src="app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" width="72" height="72" alt="Grocery Shopping Logo" />
+  <img src="app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" width="72" height="72" alt="Grocery Shopping Logo" />
   <h1>Grocery Shopping</h1>
+  <p><b>Real-Time Mobile Grocery &amp; Recipe Assistant</b></p>
 
-</div>
-  <p><b>Real-Time Mobile Grocery Assistant</b></p>
-
-  [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge&logo=github)](https://github.com/YOUR_USERNAME/grocery-shopping-app/releases/tag/v1.0)
-  [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-7F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-  [![Android](https://img.shields.io/badge/Platform-Android_14%2B-3DDC84.svg?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
+  [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge&logo=github)](https://github.com/haim2002/Grocery-Shop-App-)
+  [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+  [![Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-4285F4.svg?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
   [![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
-  [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+  [![Gemini AI](https://img.shields.io/badge/AI-Gemini-8E75B2.svg?style=for-the-badge&logo=googlegemini&logoColor=white)](https://firebase.google.com/docs/ai-logic)
 
   <br />
 
-  <sub>Eliminating aisle backtracking, forgotten items, and out-of-sync household shopping through real-time cloud orchestration and automated aisle sorting.</sub>
+  <sub>Eliminating aisle backtracking, forgotten items, and out-of-sync household shopping through real-time cloud orchestration, Gemini AI category recognition, and integrated recipe management.</sub>
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> ### 🎯 Core Vision & Mission
+> ### Core Vision & Mission
 >
-> 1. **Zero Backtracking:** Automatically map and sort item entries into physical supermarket departments (Produce, Bakery, Dairy, Meat, Frozen) to guide users seamlessly from store entrance to checkout.
+> 1. **Zero Backtracking:** Automatically map and sort item entries into physical supermarket departments (`Vegetables`, `Fruit`, `Drinks`, `Dairy`, `Bakery`, `Meat`, `Pantry`, `Cleaning`) to guide users seamlessly from store entrance to checkout.
 > 2. **Instant Household Convergence:** Real-time multi-device database mirroring so updates made by one family member at home reflect instantly on the shopper's phone in the store.
-> 3. **Single-Handed In-Store UX:** Designed specifically for fast, effortless interaction with low cognitive load during busy trips.
+> 3. **Single-Handed In-Store UX:** Smooth 120Hz Jetpack Compose UI designed for fast, effortless interaction with clear visual confirmation during busy trips.
 
 ---
 
-## ⚡ Key Highlights (v1.0 Release)
+## AI-Powered Smart Categorization
 
-- 🔑 **Google Identity Services:** Secure, one-tap authentication via Firebase Auth and Google Sign-In.
-- ⚡ **Zero-Latency Database Sync:** Powered by Firebase Realtime Database with offline persistent caching.
-- 🤖 **Automated Department Classification:** Dynamic grouping logic that places items into categorized store departments.
-- 🔍 **Localized Fuzzy Autocomplete:** Ultra-fast local product query suggestions.
-- 🎨 **Material Design 3 & Dark Mode:** Modern UI implementing adaptive themes and crisp visual hierarchy.
+When you save a shopping list or recipe, items are automatically organized by aisle using a fast, **three-tier recognition pipeline**:
+
+1. **Instant Local Dictionary & Typo Tolerance** — A built-in Hebrew grocery dictionary classifies common items immediately with zero network delay, even handling phonetic spelling mix-ups (`ט/ת`, `א/ע`, `כ/ק`).
+2. **Shared Firebase Custom Cache (`custom_categories`)** — Previously learned items are cached in Firebase Realtime Database so every household member benefits instantly without extra API calls.
+3. **Background Gemini AI Recognition** — Truly unknown items are sent to **Gemini** via Firebase AI Logic (`gemini-3.5-flash-lite` with fallback to `gemini-3.8-flash`) asynchronously in the background. Saving stays instant, and once Gemini classifies an item, the result is saved to `custom_categories` and your list or recipe automatically re-sorts in place while preserving quantities and checked states.
 
 ---
 
-## 🏗️ System Architecture & Tech Stack
+## Recipes & Smart Ingredient Transfer
 
-Grocery Shopping follows **Modern Android Application Architecture** guidelines, employing **Clean Architecture** principles and the **MVVM (Model-View-ViewModel)** design pattern.
+Keep all your favorite dishes right alongside your shopping lists and turn them into groceries in seconds:
+
+- **Dedicated Recipes Tab** — Swipe smoothly between **Shopping Lists** and **Recipes** from the home screen, with long-press actions to rename or delete.
+- **RTL-Friendly Cooking Instructions** — Recipe steps are always rendered right-to-left for Hebrew readability, regardless of the app's UI language (English, Hebrew, or Russian).
+- **One-Tap Ingredient Picker** — Send ingredients from any recipe to an **existing shopping list** or create a **brand-new list**. A clean selection screen with square checkboxes and a **Select all** tri-state checkbox lets you choose only the items you actually need.
+- **Edit Ingredients & Steps Anytime** — Update quantities, add/remove ingredients, or edit recipe instructions independently, with AI categorization running automatically in the background.
+
+---
+
+## Key Highlights
+
+- **Google Identity Services:** Secure, one-tap sign-in via Android Credential Manager and Firebase Auth.
+- **Zero-Latency Sync & Offline Support:** Powered by Firebase Realtime Database with disk persistence enabled so lists load immediately even offline.
+- **Localized Fuzzy Autocomplete:** Fast Hebrew product suggestions with automatic trailing-space cursor placement.
+- **120Hz Jetpack Compose UI:** Modern Material 3 design with edge-to-edge system bars, isolated per-row state for zero-jank scrolling and typing, and smooth draw-phase check animations.
+- **Multi-Language Support:** Switch seamlessly between English, Hebrew, and Russian in Settings.
+- **R8-Optimized `profile` Build Variant:** Debug-signed `profile` build type (R8 minification + ART AOT compilation) for testing true production 120fps performance directly from Android Studio.
+
+---
+
+## System Architecture & Tech Stack
+
+- **Language:** Kotlin
+- **UI:** Jetpack Compose, Material 3, Edge-to-Edge
+- **Backend & AI:** Firebase Realtime Database, Firebase Auth, Firebase App Check, Firebase AI Logic (Gemini)
+- **Authentication:** Android Credential Manager & Google Identity (`googleid`)
+- **Build:** Gradle (Kotlin DSL), Version Catalog (`libs.versions.toml`), R8 Minification
+
+---
+
+## Getting Started
+
+1. Clone the repository and open it in **Android Studio**.
+2. Add your own Firebase config file at `app/google-services.json` (excluded via `.gitignore`).
+3. Enable **Authentication (Google)**, **Realtime Database**, **App Check**, and **Firebase AI Logic** in your Firebase console.
+4. Select a build variant in **View -> Tool Windows -> Build Variants**:
+   - `debug` — fast builds, breakpoints, and Live Edit.
+   - `profile` — R8-optimized 120fps builds with debug signing and Debug App Check.
+   - `release` — production build for signing and publishing.
+5. Run the app on your device or emulator.

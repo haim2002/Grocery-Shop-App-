@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import grocery.shopping.R
 import grocery.shopping.data.GroceryItems
@@ -37,7 +38,7 @@ class ListDisplayAdapter(var listOfProducts: MutableList<GroceryItems>, var list
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
-        viewType: Int
+        viewType: Int,
     ): ItemViewHolder { //inflate the layout of each item
         val inflatedView: View = LayoutInflater.from(parent.context)
             .inflate(R.layout.list_display_adapter, parent, false)
@@ -50,26 +51,55 @@ class ListDisplayAdapter(var listOfProducts: MutableList<GroceryItems>, var list
         holder.productName.text = currentItem.name
         holder.productQuantity.text = currentItem.quantity.toString()
         holder.checkbox.isChecked = currentItem.isChecked
+        holder.checkbox.jumpDrawablesToCurrentState()
 
+        toggleCrossedLine(holder.productName, holder.productQuantity, currentItem.isChecked)
 
-      toggleCrossedLine(holder.productName, holder.productQuantity, holder.checkbox.isChecked)
+        holder.checkbox.setOnClickListener {
+            val adapterPosition = holder.bindingAdapterPosition
+            if (adapterPosition == RecyclerView.NO_POSITION) return@setOnClickListener
 
-        holder.checkbox.setOnClickListener { _->
-            // Toggle the boolean
-            currentItem.isChecked = !currentItem.isChecked
-            Log.d("ListDisplayerDebug", "isChecked: ${ currentItem.isChecked}")
-            Log.d("ListDisplayerDebug", "position: $position")
+            val item = listOfProducts[adapterPosition]
+            val newCheckedState = holder.checkbox.isChecked
+            item.isChecked = newCheckedState
 
+            val itemKey = item.firebaseKey ?: adapterPosition.toString()
+            Log.d("ListDisplayerDebug", "isChecked: $newCheckedState")
+            Log.d("ListDisplayerDebug", "itemKey: $itemKey")
 
-            ShoppingRepository.updateCheckStatusInFirebase(listId, position.toString(), currentItem.isChecked)
+            ShoppingRepository.updateCheckStatusInFirebase(listId, itemKey, newCheckedState)
 
             // Update the UI immediately
-            toggleCrossedLine(holder.productName,holder.productQuantity, currentItem.isChecked)
+            toggleCrossedLine(holder.productName, holder.productQuantity, newCheckedState)
         }
 
     }
 
+    fun updateItems(newItems: MutableList<GroceryItems>) {
+        val diffResult = DiffUtil.calculateDiff(
+            object : DiffUtil.Callback() {
+                override fun getOldListSize(): Int = listOfProducts.size
+                override fun getNewListSize(): Int = newItems.size
 
+                override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                    val oldItem = listOfProducts[oldItemPosition]
+                    val newItem = newItems[newItemPosition]
+                    return oldItem.name == newItem.name
+                }
+
+                override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                    val oldItem = listOfProducts[oldItemPosition]
+                    val newItem = newItems[newItemPosition]
+                    return (oldItem.type == newItem.type) &&
+                        (oldItem.name == newItem.name) &&
+                        (oldItem.quantity == newItem.quantity) &&
+                        (oldItem.isChecked == newItem.isChecked)
+                }
+            },
+        )
+        listOfProducts = newItems
+        diffResult.dispatchUpdatesTo(this)
+    }
 
     override fun getItemCount(): Int {
 

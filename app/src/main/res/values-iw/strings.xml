@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">רשימת קניות</string>
+    <string name="title_activity_login">התחברות</string>
+    <string name="prompt_email">אימייל</string>
+    <string name="prompt_password">סיסמה</string>
+    <string name="action_sign_in">התחבר או הירשם</string>
+    <string name="action_sign_in_short">התחבר</string>
+    <string name="welcome">ברוכים הבאים!</string>
+    <string name="invalid_username">שם משתמש לא תקין</string>
+    <string name="invalid_password">הסיסמה חייבת להכיל יותר מ-5 תווים</string>
+    <string name="login_failed">ההתחברות נכשלה</string>
+    <string name="sign_in_with_your_google_account">התחבר עם משתמש גוגל</string>
+    <string name="login_tagline">רשימות קניות ומתכונים חכמים, תמיד מסונכרנים</string>
+    <string name="continue_with_google">המשך עם Google</string>
+
+    <!-- Common / Buttons -->
+    <string name="menu">תפריט</string>
+    <string name="back">חזרה</string>
+    <string name="close">סגור</string>
+    <string name="settings">הגדרות</string>
+    <string name="logout">התנתק</string>
+    <string name="add_new_item">הוסף פריט חדש</string>
+    <string name="list_text_description">שם המוצר</string>
+    <string name="addItemText">הוסף</string>
+    <string name="save_button_text">שמור</string>
+    <string name="delete_button_text">מחק</string>
+    <string name="cancel">ביטול</string>
+    <string name="edit_btn_title">ערוך</string>
+    <string name="delete_btn_title">מחק</string>
+    <string name="x">X</string>
+    <string name="x_string">x</string>
+
+    <!-- Main Screen & Metadata -->
+    <string name="tab_shopping_lists">רשימות קניות</string>
+    <string name="tab_recipes">מתכונים</string>
+    <string name="created_by">נוצר על ידי: %s</string>
+    <string name="updated_by">נערך לאחרונה על ידי: %s</string>
+    <string name="list_date">תאריך: %s</string>
+    <string name="empty_shopping_lists">אין עדיין רשימות קניות. לחץ + כדי ליצור.</string>
+    <string name="empty_recipes">אין עדיין מתכונים. לחץ + כדי ליצור.</string>
+
+    <!-- List Creator & Naming Dialog -->
+    <string name="edit_list_title">עריכת רשימה</string>
+    <string name="recipe_ingredients_title">מצרכים למתכון</string>
+    <string name="dialog_list_name_title">שם הרשימה</string>
+    <string name="dialog_list_name_hint">הרשימה שלי</string>
+    <string name="default_list_name">רשימת קניות</string>
+    <string name="dialog_recipe_name_title">שם המתכון</string>
+    <string name="dialog_recipe_name_hint">המתכון שלי</string>
+    <string name="default_recipe_name">מתכון חדש</string>
+    <string name="dialog_new_list_from_recipe_title">שם רשימת הקניות החדשה</string>
+    <string name="dialog_name_field_label">שם</string>
+
+    <!-- Toasts / Messages -->
+    <string name="toast_empty_list">אי אפשר לשמור רשימה ריקה</string>
+    <string name="toast_network_error">יש תקלה ברשת</string>
+    <string name="toast_list_save_canceled">שמירת הרשימה בוטלה</string>
+    <string name="toast_recipe_save_canceled">שמירת המתכון בוטלה</string>
+    <string name="toast_select_item_to_delete">יש לבחור מוצר למחיקה</string>
+    <string name="toast_fill_current_line">קודם יש לכתוב בשורה הזאת</string>
+    <string name="toast_no_ingredients_to_add">אין מצרכים להוספה</string>
+    <string name="toast_added_as_new_list">נוסף כרשימה חדשה: %s</string>
+    <string name="toast_added_to_existing_list">המצרכים נוספו לרשימה %s</string>
+
+    <!-- Recipes -->
+    <string name="write_recipe_title">כתיבת מתכון</string>
+    <string name="edit_recipe_title">עריכת מתכון</string>
+    <string name="save_recipe">שמור מתכון</string>
+    <string name="name_and_save_recipe">תן שם ושמור מתכון</string>
+    <string name="recipe_section_title">מתכון</string>
+    <string name="recipe_instructions_label">הוראות הכנה</string>
+    <string name="recipe_instructions_hint">כתוב את אופן ההכנה...</string>
+    <string name="edit_text">ערוך מתכון</string>
+    <string name="edit_ingredients">ערוך מצרכים</string>
+    <string name="no_recipe_instructions">עדיין לא נוספו הוראות הכנה.</string>
+    <string name="ingredients_count">מצרכים (%d)</string>
+    <string name="recipe_not_found">המתכון לא נמצא.</string>
+    <string name="add_to_existing_list">הוסף לרשימת קניות קיימת</string>
+    <string name="add_as_new_list">הוסף כרשימת קניות חדשה</string>
+    <string name="choose_shopping_list">בחר רשימת קניות</string>
+    <string name="no_existing_lists">לא נמצאו רשימות קניות קיימות.</string>
+    <string name="select_ingredients_title">בחר מצרכים</string>
+    <string name="select_all">בחר הכל</string>
+    <string name="add_selected_ingredients">הוסף נבחרים (%d)</string>
+    <string name="add_selected_to_list_subtitle">הוספה אל: %s</string>
+    <string name="toast_select_at_least_one_ingredient">יש לבחור לפחות מצרך אחד</string>
+
+    <!-- Settings -->
+    <string name="language">שפה</string>
+    <string name="choose_language">בחר את שפת האפליקציה</string>
+    <string name="language_english">English</string>
+    <string name="language_hebrew">עברית</string>
+    <string name="language_russian">Русский</string>
+</resources>

@@ -15,7 +15,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <EditText
+    <AutoCompleteTextView
         android:id="@+id/productName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -23,8 +23,9 @@
         android:digits="אבגדהוזחטיכלמנסעפצקרשתךםןףץ1234567890%' "
         android:hint="@string/list_text_description"
         android:importantForAutofill="no"
-        android:inputType="textPersonName"
+        android:inputType="textAutoComplete|textCapSentences"
         android:minHeight="48dp"
+        android:completionThreshold="1"
         android:textColor="?attr/editTextColor"
         android:textColorHint="?android:attr/textColorHint"
         app:layout_constraintTop_toTopOf="parent"

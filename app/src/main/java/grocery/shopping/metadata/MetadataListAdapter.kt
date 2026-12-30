@@ -1,233 +1,289 @@
 package grocery.shopping.metadata
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.util.Log
-import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuItem
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.view.ActionMode
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import com.google.firebase.auth.FirebaseAuth
 import grocery.shopping.R
 import grocery.shopping.data.ListInfo
 import grocery.shopping.data.ShoppingRepository
+import grocery.shopping.data.UNNAMED_LIST
 import grocery.shopping.data.choosingListNameInDialog
-import grocery.shopping.displayer.ListDisplayer
+import grocery.shopping.settings.SettingsActivity
+import grocery.shopping.ui.login.GoogleSignInActivity
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class MetadataListAdapter(var lists: List<ListInfo>) :
-    RecyclerView.Adapter<MetadataListAdapter.ItemViewHolder>() {
+/**
+ * Main Top App Bar component.
+ * Automatically switches between the normal app bar (title + overflow menu)
+ * and the contextual Edit/Delete bar when an item is long-pressed.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MetadataTopBar(
+    selectedItem: ListInfo?,
+    onDismissSelection: () -> Unit,
+    onListChanged: () -> Unit
+) {
+    val context = LocalContext.current
+    // Controls whether the 3-dot dropdown menu (Settings / Logout) is open
+    var menuExpanded by remember { mutableStateOf(false) }
 
+    if (selectedItem != null) {
+        // Show the Edit / Delete bar when a list is selected
+        MetadataActionTopBar(
+            selectedItem = selectedItem,
+            onDismiss = onDismissSelection,
+            onListChanged = onListChanged
+        )
+    } else {
+        // Default Top App Bar when no list is selected
+        TopAppBar(
+            title = { Text(stringResource(R.string.app_name)) },
+            actions = {
+                // 3-dot overflow menu button
+                IconButton(onClick = { menuExpanded = true }) {
+                    Icon(
+                        Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.menu)
+                    )
+                }
 
-    var actionMode: ActionMode? = null
-    var selectedPosition: Int = RecyclerView.NO_POSITION
-
-    class ItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-
-
-        //set up the variables for the adapter
-        val listName: TextView = view.findViewById(R.id.listName)
-        var createdBy: TextView = view.findViewById(R.id.creatorName)
-        val listDate: TextView = view.findViewById(R.id.listDate)
-        val updatedBy: TextView = view.findViewById(R.id.listUpdatedBy)
-
-
-    }
-
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.metadata_list_adapter, parent, false)
-        return ItemViewHolder(view)
-
-    }
-
-    override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
-        val context = holder.itemView.context
-        val currentMetadata = lists[position]
-        Log.d("MetadataListAdapter", "currentMetadata: $currentMetadata")
-
-        // Set the text for the TextView
-        holder.listName.text = currentMetadata.listName
-        holder.createdBy.text = context.getString(R.string.created_by, currentMetadata.createdBy)
-        holder.updatedBy.text = context.getString(R.string.updated_by, currentMetadata.updatedBy)
-        holder.listDate.text =
-            context.getString(R.string.list_date, setDateFormat(currentMetadata.timeCreated))
-
-        Log.d("MetadataListAdapter", "onBindViewHolder: ${currentMetadata.listName}")
-        Log.d("MetadataListAdapter", "onBindViewHolder: ${currentMetadata.createdBy}")
-        Log.d("MetadataListAdapter", "onBindViewHolder: ${currentMetadata.timeCreated}")
-        Log.d("MetadataListAdapter", "onBindViewHolder: ${currentMetadata.firebaseKey}")
-
-
-        setSelectedPositionColor(position, holder)
-
-        // Handle the "Button" click
-        holder.itemView.setOnClickListener {
-
-            Log.d("MetadataListAdapter", "listName: ${holder.listName.text}")
-            Log.d("MetadataListAdapter", "listCreator: ${holder.createdBy.text}")
-            Log.d("MetadataListAdapter", "listDate: ${holder.listDate.text}")
-
-            // Check if an item is selected
-            val currentPos = holder.bindingAdapterPosition
-            if (currentPos == RecyclerView.NO_POSITION) return@setOnClickListener
-            if (actionMode == null) {
-                // If no item is selected, start a new activity for list content
-                val intent = Intent(context, ListDisplayer::class.java)
-                intent.putExtra("LIST_ID", currentMetadata.firebaseKey)
-                intent.putExtra("LIST_NAME", currentMetadata.listName)
-                context.startActivity(intent)
-
-            }
-            //
-            changeSelectedItem(currentPos, holder)
-
-        }
-        //
-        val actionModeCallback = object : ActionMode.Callback {
-
-
-            override fun onCreateActionMode(
-                mode: ActionMode,
-                menu: Menu
-            ): Boolean {
-                // INFLATE your XML here - this puts the buttons on top
-                mode.menuInflater.inflate(R.menu.list_delete_menu, menu)
-                mode.title = "נבחרה רשימה"
-                return true
-            }
-
-            override fun onActionItemClicked(
-                mode: ActionMode,
-                item: MenuItem,
-            ): Boolean {
-                return when (item.itemId) {
-                    R.id.action_delete -> {
-                        ShoppingRepository.deleteListFromFirebase(lists[selectedPosition].firebaseKey)
-                        mode.finish() // Closes the top bar
-                        true
+                // Overflow menu items (only composed when expanded)
+                if (menuExpanded) {
+                    DropdownMenu(
+                        expanded = true,
+                        onDismissRequest = { menuExpanded = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.settings)) },
+                            onClick = {
+                                menuExpanded = false
+                                context.startActivity(Intent(context, SettingsActivity::class.java))
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.logout)) },
+                            onClick = {
+                                menuExpanded = false
+                                // Sign out from Firebase and clear navigation history back to log in
+                                FirebaseAuth.getInstance().signOut()
+                                val intent = Intent(context, GoogleSignInActivity::class.java).apply {
+                                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                }
+                                context.startActivity(intent)
+                            },
+                        )
                     }
-
-                    R.id.action_edit -> {
-                        // Standard launch for update
-                        val context = holder.itemView.context as? AppCompatActivity
-                        context?.lifecycleScope?.launch{
-                          //  val listName = choosingListNameInDialog(context)
-                            updateListName(lists[selectedPosition].firebaseKey, context)
-                            mode.finish()
-
-                        }
-                        true
-                    }
-
-                    else -> false
                 }
             }
+        )
+    }
+}
 
-            override fun onPrepareActionMode(mode: ActionMode, menu: Menu) =
-                false
+/**
+ * Contextual Action Top Bar (replaces legacy ActionMode and list_delete_menu.xml).
+ * Displays Edit (rename) and Delete buttons for the currently selected list.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MetadataActionTopBar(
+    selectedItem: ListInfo,
+    onDismiss: () -> Unit,
+    onListChanged: () -> Unit
+) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
 
-            override fun onDestroyActionMode(mode: ActionMode) {
-                val previousSelection = selectedPosition
-                selectedPosition = RecyclerView.NO_POSITION // Reset the selection
-                actionMode = null
-
-                // Refresh the item so the background turns transparent again
-                notifyItemChanged(previousSelection)
+    TopAppBar(
+        title = { Text("נבחרה רשימה") },
+        // Close ('X') button to exit selection mode without making changes
+        navigationIcon = {
+            IconButton(onClick = onDismiss) {
+                Icon(Icons.Default.Close, contentDescription = "Cancel selection")
             }
-        }
-
-// 3. Trigger it inside your Adapter's onLongClickListener
-        holder.itemView.setOnLongClickListener { view ->
-
-            val currentPos = holder.bindingAdapterPosition
-            if (currentPos == RecyclerView.NO_POSITION) return@setOnLongClickListener false
-
-            if (actionMode == null) {
-                selectedPosition = currentPos // Save the clicked position
-                val activity = view.context as AppCompatActivity
-                actionMode = activity.startSupportActionMode(actionModeCallback)
-                notifyItemChanged(currentPos) // Tell the list to redraw this item
+        },
+        actions = {
+            // Edit button: opens the rename dialog and refreshes the list from Firebase
+            IconButton(
+                onClick = {
+                    coroutineScope.launch {
+                        updateListName(selectedItem.firebaseKey, context)
+                        onDismiss()
+                        onListChanged()
+                    }
+                }
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.edit_list),
+                    contentDescription = stringResource(id = R.string.edit_btn_title)
+                )
             }
-            true
-        }
 
+            // Delete button: removes the list from Firebase and refreshes the UI
+            IconButton(
+                onClick = {
+                    ShoppingRepository.deleteListFromFirebase(selectedItem.firebaseKey)
+                    onDismiss()
+                    onListChanged()
+                }
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.delete_trash_can),
+                    contentDescription = stringResource(id = R.string.delete_btn_title)
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer
+        )
+    )
+}
 
+/**
+ * Single shopping list row card (replaces ViewHolder and metadata_list_adapter.xml).
+ * Handles displaying list metadata, normal tap navigation, and long-press selection.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun MetadataListItem(
+    item: ListInfo,
+    isSelected: Boolean,
+    cardContainerColor: Color,
+    selectedCardContainerColor: Color,
+    selectedBorderColor: Color,
+    titleStyle: TextStyle,
+    bodyMediumStyle: TextStyle,
+    bodySmallStyle: TextStyle,
+    onSurfaceVariantColor: Color,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
+    val createdByRaw = stringResource(R.string.created_by, item.createdBy)
+    val updatedByRaw = stringResource(R.string.updated_by, item.updatedBy)
+    val createdByStyled = remember(createdByRaw) {
+        styledLabelText(fullText = createdByRaw, labelColor = MetadataLabelBlue)
     }
-
-    override fun getItemCount(): Int = lists.size
-
-    @SuppressLint("NotifyDataSetChanged")
-    fun updateData(newList: List<ListInfo>) {
-        this.lists = newList
-        notifyDataSetChanged()
+    val updatedByStyled = remember(updatedByRaw) {
+        styledLabelText(fullText = updatedByRaw, labelColor = MetadataLabelBlue)
     }
+    val formattedDate = remember(item.timeCreated) { setDateFormat(item.timeCreated) }
 
-    fun setDateFormat(timeCreated: Long): String {
-
-        return SimpleDateFormat(
-            "dd/MM/yy HH:mm",
-            Locale.getDefault()
-        ).format(Date(timeCreated))
-    }
-
-    fun setSelectedPositionColor(
-        currentPosition: Int,
-        holder: ItemViewHolder
+    Card(
+        border = if (isSelected) BorderStroke(2.dp, selectedBorderColor) else null,
+        colors = CardDefaults.cardColors(
+            containerColor = if (isSelected) selectedCardContainerColor else cardContainerColor,
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick,
+            ),
     ) {
-
-        if (currentPosition == selectedPosition) {
-            setSelectedColor(holder)
-        } else {
-            holder.itemView.setBackgroundColor(Color.LTGRAY)
-            setDefaultColor(holder)
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = item.listName,
+                style = titleStyle,
+            )
+            Text(
+                text = createdByStyled,
+                style = bodyMediumStyle,
+            )
+            Text(
+                text = updatedByStyled,
+                style = bodyMediumStyle,
+            )
+            Text(
+                text = stringResource(R.string.list_date, formattedDate),
+                style = bodySmallStyle,
+                color = onSurfaceVariantColor,
+            )
         }
     }
+}
 
-    fun changeSelectedItem(currentPos: Int, holder: ItemViewHolder) {
+internal val MetadataLabelBlue = Color(0xFF1A73E8)
 
-        if (actionMode != null) {
-            if (currentPos == selectedPosition) {
-                // User clicked the selected item again -> CANCEL
-                setDefaultColor(holder)
-                actionMode?.finish()
-            } else {
-                // User clicked a different item -> SWAP
-                val previousPos = selectedPosition
-                this.selectedPosition = currentPos
+internal fun styledLabelText(fullText: String, labelColor: Color) = buildAnnotatedString {
+    val colonIndex = fullText.indexOf(':')
+    if (colonIndex >= 0) {
+        withStyle(SpanStyle(color = labelColor, fontWeight = FontWeight.Medium)) {
+            append(fullText.substring(0, colonIndex + 1))
+        }
+        append(fullText.substring(colonIndex + 1))
+    } else {
+        append(fullText)
+    }
+}
 
-                notifyItemChanged(previousPos)
-                notifyItemChanged(selectedPosition)
+private val cachedDateFormat = object : ThreadLocal<Pair<Locale, SimpleDateFormat>>() {}
 
-                // Only update the title if the menu is staying open
-                actionMode?.title = "נבחרה רשימה"
-            }
+/**
+ * Formats a Unix timestamp (milliseconds) into a readable dd/MM/yy HH:mm string,
+ * reusing a cached [SimpleDateFormat] per thread and locale to avoid repeated allocations.
+ */
+fun setDateFormat(timeCreated: Long): String {
+    val currentLocale = Locale.getDefault()
+    val existing = cachedDateFormat.get()
+    val formatter = if ((existing != null) && (existing.first == currentLocale)) {
+        existing.second
+    } else {
+        SimpleDateFormat("dd/MM/yy HH:mm", currentLocale).also {
+            cachedDateFormat.set(currentLocale to it)
         }
     }
+    return formatter.format(Date(timeCreated))
+}
 
-    fun setDefaultColor(holder: ItemViewHolder) {
-        holder.itemView.setBackgroundColor(Color.LTGRAY)
-    }
-
-    fun setSelectedColor(holder: ItemViewHolder) {
-        holder.itemView.setBackgroundColor(Color.DKGRAY)
-    }
-
-    suspend fun updateListName(listID: String, context: Context) {
-
-        val listName = choosingListNameInDialog(context)
-        ShoppingRepository.updateListNameInFirebase(listID, listName)
-        notifyItemChanged(selectedPosition)
-    }
+/**
+ * Prompts the user with a dialog to enter a new list name and updates Firebase.
+ */
+suspend fun updateListName(listID: String, context: Context) {
+    val listName = choosingListNameInDialog(context)
+    if (listName == UNNAMED_LIST) return
+    ShoppingRepository.updateListNameInFirebase(listID, listName)
 }

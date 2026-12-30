@@ -1,5 +1,5 @@
 <resources>
-    <style name="Base.Theme.Grocery_Shopping" parent="Theme.Material3.Light">
+    <style name="Base.Theme.Grocery_Shopping" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/logo_blue</item>
         <item name="colorOnPrimary">@color/pure_white</item>
 
@@ -17,8 +17,8 @@
         <item name="colorOnSurface">@color/ink_blue</item>
         <item name="android:textColorPrimary">@color/ink_blue</item>
 
-        <item name="windowActionBar">true</item>
-        <item name="windowNoTitle">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
         <item name="android:textColor">@color/ink_blue</item>
     </style>
 

@@ -1,32 +1,98 @@
 <resources>
-    <string name="app_name">Grocery_Shopping</string>
-    <string name="title_activity_login">LoginActivity</string>
+    <string name="app_name">Grocery Shopping</string>
+    <string name="title_activity_login">Login</string>
     <string name="prompt_email">Email</string>
     <string name="prompt_password">Password</string>
     <string name="action_sign_in">Sign in or register</string>
     <string name="action_sign_in_short">Sign in</string>
-    <string name="welcome">"Welcome !"</string>
+    <string name="welcome">Welcome!</string>
     <string name="invalid_username">Not a valid username</string>
-    <string name="invalid_password">Password must be >5 characters</string>
-    <string name="login_failed">"Login failed"</string>
+    <string name="invalid_password">Password must be &gt;5 characters</string>
+    <string name="login_failed">Login failed</string>
     <string name="default_web_client_id">465154159838-rlmvfdvg0nrs1msefdcml7tucpoe7plj.apps.googleusercontent.com</string>
-    <string name="sign_in_with_your_google_account">התחבר עם משתמש גוגל</string>
-    <string name="settings">הגדרות</string>
-    <string name="logout">להתנתק</string>
+    <string name="sign_in_with_your_google_account">Sign in with your Google account</string>
+    <string name="login_tagline">Smart shopping lists &amp; recipes, always in sync</string>
+    <string name="continue_with_google">Continue with Google</string>
+
+    <!-- Common / Buttons -->
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="settings">Settings</string>
+    <string name="logout">Logout</string>
     <string name="add_new_item">Add new item</string>
-    <string name="list_text_description">שם המוצר</string>
-    <string name="addItemText">הוסף</string>
-    <string name="save_button_text">שמור</string>
-    <string name="delete_button_text">מחק</string>
-    <string name="x">X</string>
-    <string name="created_by">נוצר על ידי: %s</string>
-    <string name="updated_by">עודכן על ידי: %s</string>
-    <string name="list_date">תאריך: %s</string>
-    <string name="x_string">x</string>
-    <string name="grocery_list_sample_string">Grocery List</string>
-    <string name="john_doe_sample_string">נוצר על ידי: John Doe</string>
-    <string name="march_6_2026_sample_string">March 6, 2026</string>
+    <string name="list_text_description">Product name</string>
+    <string name="addItemText">Add</string>
+    <string name="save_button_text">Save</string>
+    <string name="delete_button_text">Delete</string>
+    <string name="cancel">Cancel</string>
     <string name="edit_btn_title">Edit</string>
     <string name="delete_btn_title">Delete</string>
+    <string name="x">X</string>
+    <string name="x_string">x</string>
 
+    <!-- Main Screen & Metadata -->
+    <string name="tab_shopping_lists">Shopping Lists</string>
+    <string name="tab_recipes">Recipes</string>
+    <string name="created_by">Created By: %s</string>
+    <string name="updated_by">Last Edited By: %s</string>
+    <string name="list_date">Date: %s</string>
+    <string name="empty_shopping_lists">No shopping lists yet. Tap + to create one.</string>
+    <string name="empty_recipes">No recipes yet. Tap + to create one.</string>
+    <string name="grocery_list_sample_string">Grocery List</string>
+    <string name="john_doe_sample_string">Created By: John Doe</string>
+    <string name="march_6_2026_sample_string">March 6, 2026</string>
+
+    <!-- List Creator & Naming Dialog -->
+    <string name="edit_list_title">Edit List</string>
+    <string name="recipe_ingredients_title">Recipe Ingredients</string>
+    <string name="dialog_list_name_title">List Name</string>
+    <string name="dialog_list_name_hint">My Shopping List</string>
+    <string name="default_list_name">Shopping List</string>
+    <string name="dialog_recipe_name_title">Recipe Name</string>
+    <string name="dialog_recipe_name_hint">My Recipe</string>
+    <string name="default_recipe_name">New Recipe</string>
+    <string name="dialog_new_list_from_recipe_title">New Shopping List Name</string>
+    <string name="dialog_name_field_label">Name</string>
+
+    <!-- Toasts / Messages -->
+    <string name="toast_empty_list">Cannot save an empty list</string>
+    <string name="toast_network_error">Network error occurred</string>
+    <string name="toast_list_save_canceled">Saving list canceled</string>
+    <string name="toast_recipe_save_canceled">Saving recipe canceled</string>
+    <string name="toast_select_item_to_delete">Please select an item to delete</string>
+    <string name="toast_fill_current_line">Please enter an item name first</string>
+    <string name="toast_no_ingredients_to_add">No ingredients to add</string>
+    <string name="toast_added_as_new_list">Added as new list: %s</string>
+    <string name="toast_added_to_existing_list">Added ingredients to %s</string>
+
+    <!-- Recipes -->
+    <string name="write_recipe_title">Write Recipe</string>
+    <string name="edit_recipe_title">Edit Recipe</string>
+    <string name="save_recipe">Save Recipe</string>
+    <string name="name_and_save_recipe">Name &amp; Save Recipe</string>
+    <string name="recipe_section_title">Recipe</string>
+    <string name="recipe_instructions_label">Recipe instructions</string>
+    <string name="recipe_instructions_hint">Write how to prepare this recipe...</string>
+    <string name="edit_text">Edit Recipe</string>
+    <string name="edit_ingredients">Edit Ingredients</string>
+    <string name="no_recipe_instructions">No recipe instructions added yet.</string>
+    <string name="ingredients_count">Ingredients (%d)</string>
+    <string name="recipe_not_found">Recipe not found.</string>
+    <string name="add_to_existing_list">Add to Existing Shopping List</string>
+    <string name="add_as_new_list">Add as New Shopping List</string>
+    <string name="choose_shopping_list">Choose a shopping list</string>
+    <string name="no_existing_lists">No existing shopping lists found.</string>
+    <string name="select_ingredients_title">Select Ingredients</string>
+    <string name="select_all">Select all</string>
+    <string name="add_selected_ingredients">Add selected (%d)</string>
+    <string name="add_selected_to_list_subtitle">Adding to: %s</string>
+    <string name="toast_select_at_least_one_ingredient">Please select at least one ingredient</string>
+
+    <!-- Settings -->
+    <string name="language">Language</string>
+    <string name="choose_language">Choose app language</string>
+    <string name="language_english">English</string>
+    <string name="language_hebrew">עברית</string>
+    <string name="language_russian">Русский</string>
 </resources>

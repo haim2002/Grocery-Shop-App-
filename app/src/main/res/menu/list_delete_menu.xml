@@ -9,7 +9,7 @@
 
     <item
         android:id="@+id/action_delete"
-        android:icon="@drawable/trash_can"
+        android:icon="@drawable/delete_trash_can"
         android:title="@string/delete_btn_title"
         app:showAsAction="always" />
 

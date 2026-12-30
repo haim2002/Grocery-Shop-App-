@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">Список покупок</string>
+    <string name="title_activity_login">Вход</string>
+    <string name="prompt_email">Эл. почта</string>
+    <string name="prompt_password">Пароль</string>
+    <string name="action_sign_in">Войти или зарегистрироваться</string>
+    <string name="action_sign_in_short">Войти</string>
+    <string name="welcome">Добро пожаловать!</string>
+    <string name="invalid_username">Некорректное имя пользователя</string>
+    <string name="invalid_password">Пароль должен быть длиннее 5 символов</string>
+    <string name="login_failed">Ошибка входа</string>
+    <string name="sign_in_with_your_google_account">Войти через аккаунт Google</string>
+    <string name="login_tagline">Умные списки покупок и рецепты всегда под рукой</string>
+    <string name="continue_with_google">Продолжить с Google</string>
+
+    <!-- Common / Buttons -->
+    <string name="menu">Меню</string>
+    <string name="back">Назад</string>
+    <string name="close">Закрыть</string>
+    <string name="settings">Настройки</string>
+    <string name="logout">Выйти</string>
+    <string name="add_new_item">Добавить товар</string>
+    <string name="list_text_description">Название товара</string>
+    <string name="addItemText">Добавить</string>
+    <string name="save_button_text">Сохранить</string>
+    <string name="delete_button_text">Удалить</string>
+    <string name="cancel">Отмена</string>
+    <string name="edit_btn_title">Изменить</string>
+    <string name="delete_btn_title">Удалить</string>
+    <string name="x">X</string>
+    <string name="x_string">x</string>
+
+    <!-- Main Screen & Metadata -->
+    <string name="tab_shopping_lists">Списки покупок</string>
+    <string name="tab_recipes">Рецепты</string>
+    <string name="created_by">Создал(а): %s</string>
+    <string name="updated_by">Изменил(а): %s</string>
+    <string name="list_date">Дата: %s</string>
+    <string name="empty_shopping_lists">Списков покупок пока нет. Нажмите +, чтобы создать.</string>
+    <string name="empty_recipes">Рецептов пока нет. Нажмите +, чтобы создать.</string>
+
+    <!-- List Creator & Naming Dialog -->
+    <string name="edit_list_title">Редактирование списка</string>
+    <string name="recipe_ingredients_title">Ингредиенты рецепта</string>
+    <string name="dialog_list_name_title">Название списка</string>
+    <string name="dialog_list_name_hint">Мой список покупок</string>
+    <string name="default_list_name">Список покупок</string>
+    <string name="dialog_recipe_name_title">Название рецепта</string>
+    <string name="dialog_recipe_name_hint">Мой рецепт</string>
+    <string name="default_recipe_name">Новый рецепт</string>
+    <string name="dialog_new_list_from_recipe_title">Название нового списка</string>
+    <string name="dialog_name_field_label">Название</string>
+
+    <!-- Toasts / Messages -->
+    <string name="toast_empty_list">Нельзя сохранить пустой список</string>
+    <string name="toast_network_error">Ошибка сети</string>
+    <string name="toast_list_save_canceled">Сохранение списка отменено</string>
+    <string name="toast_recipe_save_canceled">Сохранение рецепта отменено</string>
+    <string name="toast_select_item_to_delete">Выберите товар для удаления</string>
+    <string name="toast_fill_current_line">Сначала введите название товара</string>
+    <string name="toast_no_ingredients_to_add">Нет ингредиентов для добавления</string>
+    <string name="toast_added_as_new_list">Создан новый список: %s</string>
+    <string name="toast_added_to_existing_list">Ингредиенты добавлены в %s</string>
+
+    <!-- Recipes -->
+    <string name="write_recipe_title">Написать рецепт</string>
+    <string name="edit_recipe_title">Редактировать рецепт</string>
+    <string name="save_recipe">Сохранить рецепт</string>
+    <string name="name_and_save_recipe">Назвать и сохранить</string>
+    <string name="recipe_section_title">Рецепт</string>
+    <string name="recipe_instructions_label">Инструкция приготовления</string>
+    <string name="recipe_instructions_hint">Опишите, как приготовить это блюдо...</string>
+    <string name="edit_text">Изменить рецепт</string>
+    <string name="edit_ingredients">Изменить ингредиенты</string>
+    <string name="no_recipe_instructions">Инструкция пока не добавлена.</string>
+    <string name="ingredients_count">Ингредиенты (%d)</string>
+    <string name="recipe_not_found">Рецепт не найден.</string>
+    <string name="add_to_existing_list">Добавить в существующий список</string>
+    <string name="add_as_new_list">Создать новый список покупок</string>
+    <string name="choose_shopping_list">Выберите список покупок</string>
+    <string name="no_existing_lists">Списки покупок не найдены.</string>
+    <string name="select_ingredients_title">Выберите ингредиенты</string>
+    <string name="select_all">Выбрать все</string>
+    <string name="add_selected_ingredients">Добавить выбранные (%d)</string>
+    <string name="add_selected_to_list_subtitle">Добавление в: %s</string>
+    <string name="toast_select_at_least_one_ingredient">Выберите хотя бы один ингредиент</string>
+
+    <!-- Settings -->
+    <string name="language">Язык</string>
+    <string name="choose_language">Выберите язык приложения</string>
+    <string name="language_english">English</string>
+    <string name="language_hebrew">עברית</string>
+    <string name="language_russian">Русский</string>
+</resources>
