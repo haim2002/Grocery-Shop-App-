@@ -6,7 +6,6 @@ import com.google.firebase.Firebase
 import com.google.firebase.database.DatabaseException
 import com.google.firebase.database.database
 import com.google.firebase.initialize
-import grocery.shopping.data.DATABASE_URL
 
 class GroceryShoppingApp : Application() {
     override fun onCreate() {
@@ -14,7 +13,7 @@ class GroceryShoppingApp : Application() {
         Firebase.initialize(this)
         AppCheckInitializer.install()
         try {
-            Firebase.database(DATABASE_URL).setPersistenceEnabled(true)
+            Firebase.database.setPersistenceEnabled(true)
         } catch (e: DatabaseException) {
             Log.w("GroceryShoppingApp", "Database persistence already initialized: ${e.message}")
         }

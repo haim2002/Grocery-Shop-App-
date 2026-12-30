@@ -10,7 +10,7 @@ import kotlinx.coroutines.tasks.await
 
 object ShoppingRepository {
 
-    val database = Firebase.database(DATABASE_URL).reference
+    val database = Firebase.database.reference
 
     //function that saves the list to firebase
     suspend fun saveList(

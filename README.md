@@ -4,7 +4,7 @@
   <h1>Grocery Shopping</h1>
   <p><b>Real-Time Mobile Grocery &amp; Recipe Assistant</b></p>
 
-  [![Version](https://img.shields.io/badge/version-2.1-blue.svg?style=for-the-badge&logo=github)](https://github.com/haim2002/Grocery-Shop-App-)
+  [![Version](https://img.shields.io/badge/version-2.1.1-blue.svg?style=for-the-badge&logo=github)](https://github.com/haim2002/Grocery-Shop-App-)
   [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
   [![Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-4285F4.svg?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
   [![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)

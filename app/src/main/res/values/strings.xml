@@ -9,7 +9,6 @@
     <string name="invalid_username">Not a valid username</string>
     <string name="invalid_password">Password must be &gt;5 characters</string>
     <string name="login_failed">Login failed</string>
-    <string name="default_web_client_id">465154159838-rlmvfdvg0nrs1msefdcml7tucpoe7plj.apps.googleusercontent.com</string>
     <string name="sign_in_with_your_google_account">Sign in with your Google account</string>
     <string name="login_tagline">Smart shopping lists &amp; recipes, always in sync</string>
     <string name="continue_with_google">Continue with Google</string>
