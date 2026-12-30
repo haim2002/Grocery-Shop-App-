@@ -3,6 +3,7 @@ package grocery.shopping.recipes
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -117,6 +118,8 @@ class RecipeDisplayerActivity : AppCompatActivity() {
             finish()
             return
         }
+
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         recipeListener = ShoppingRepository.listenToRecipe(recipeId) { recipe ->
             currentRecipe = recipe

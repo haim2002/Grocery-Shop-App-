@@ -299,29 +299,32 @@ object ShoppingRepository {
             item?.let(mergedList::add)
         }
 
+        val existingNames = mergedList.mapTo(HashSet()) { it.name.trim() }
+
         for (newItem in itemsToAdd) {
             val trimmedName = newItem.name.trim()
-            val existing = mergedList.find { it.name.trim() == trimmedName }
-            if (existing != null) {
-                existing.quantity += newItem.quantity
-            } else {
+            if (trimmedName.isNotEmpty() && existingNames.add(trimmedName)) {
                 mergedList.add(
                     GroceryItems(
                         type = newItem.type,
                         name = trimmedName,
                         quantity = newItem.quantity,
-                        isChecked = false
-                    )
+                        isChecked = false,
+                    ),
                 )
             }
         }
+
+        val sortedList = GroceryCategoryClassifier.sortWithCacheOnly(mergedList)
 
         val metadataUpdates = mapOf(
             "updatedBy" to getGoogleUserName(),
             "timeCreated" to System.currentTimeMillis()
         )
-        listRef.setValue(mergedList).await()
+        listRef.setValue(sortedList).await()
         database.child(METADATA_PATH).child(listId).updateChildren(metadataUpdates).await()
+
+        GroceryCategoryClassifier.classifyAndUpdateShoppingListInBackground(listId, sortedList)
 
         Result.success(Unit)
     } catch (e: Exception) {

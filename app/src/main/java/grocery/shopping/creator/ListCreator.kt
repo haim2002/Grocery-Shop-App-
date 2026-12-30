@@ -218,9 +218,7 @@ class ListCreator : AppCompatActivity() {
             }
         }
 
-        val screenTitle = getString(
-            if (isRecipeMode) R.string.recipe_ingredients_title else R.string.edit_list_title,
-        )
+        val screenTitle = getString(R.string.edit_list_title)
 
         setContent {
             MaterialTheme {
